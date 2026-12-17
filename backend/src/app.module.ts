@@ -3,6 +3,7 @@ import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { ConfigModule } from '@nestjs/config';
 import { envValidationSchema } from './config/env.validation.js';
+import { DatabaseModule } from './common/database/database.module.js';
 
 @Module({
   imports: [
@@ -17,6 +18,7 @@ import { envValidationSchema } from './config/env.validation.js';
         },
       },
     }),
+    DatabaseModule,
   ],
   controllers: [AppController],
   providers: [AppService],
